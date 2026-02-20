@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Portafolio</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="titulo">
+    <h1>Mi Portafolio</h1>
+    <p class="autor">Miguel Angel Villegas Urias</p>
+    <button id="modoOscuroBtn">🌙 Modo oscuro</button>
+  </header>
+
+  <section class="descripcion">
+    <p>Soy un diseñador que está aprendiendo a crear cosas desde mi imaginación.</p>
+  </section>
+
+  <section class="cuadrado">
+    <h2>Un poco de mí</h2>
+    <p class="subtexto-cuadro">
+      Mi nombre es Miguel Villegas. Me mudé a Hermosillo a estudiar diseño. Desde pequeño
+      me llamó la atención el dibujo, los colores y otras formas de expresión. Durante la
+      secundaria, me interesé aún más por el dibujo gracias a unos cursos, y desde entonces
+      me enfoqué en ello. Cuando terminé la preparatoria, ya había decidido estudiar diseño,
+      y ahora estoy aprendiendo y disfrutando lo que me apasiona.
+    </p>
+  </section>
+
+  <section class="cuadrado">
+    <h2>Mis proyectos</h2>
+    <p class="subtexto-cuadro">
+      He creado una variedad de trabajos a lo largo de mi carrera; algunos más logrados
+      que otros, pero todos formaron parte de un proceso de aprendizaje y evolución.
+    </p>
+
+    <div class="imagenes-proyectos">
+      <img src="assets/proyecto.png" alt="Proyecto 1">
+    </div>
+  </section>
+
+  <section class="cuadrado">
+    <h2>Mi logo</h2>
+    <p class="subtexto-cuadro">
+      En este logo utilicé el diseño de una <strong>plumilla</strong> porque normalmente
+      trabajo en <strong>Illustrator</strong>.
+    </p>
+
+    <img src="assets/logo.png" alt="Logo personal" class="logo-img">
+  </section>
+
+  <footer class="fondo-abajo">
+    <h3 class="titulo-contactos">Contactos</h3>
+
+    <p class="contacto">
+      <span class="resaltado">Gmail:</span>
+      <a href="mailto:mvuvisualsonora@gmail.com">mvuvisualsonora@gmail.com</a>
+    </p>
+
+    <p class="contacto">
+      <span class="resaltado">Teléfono:</span> 6343471692
+    </p>
+
+    <p class="contacto">
+      <span class="resaltado">Instagram:</span>
+      <a href="https://www.instagram.com/mvuvisual/" target="_blank">mvuvisual</a>
+    </p>
+  </footer>
+
+  <!-- SCRIPT MODO OSCURO -->
+  <script>
+    const boton = document.getElementById("modoOscuroBtn");
+
+    // Cargar preferencia guardada
+    if (localStorage.getItem("modo") === "oscuro") {
+      document.body.classList.add("dark-mode");
+      boton.textContent = "☀️ Modo claro";
+    }
+
+    boton.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        boton.textContent = "☀️ Modo claro";
+        localStorage.setItem("modo", "oscuro");
+      } else {
+        boton.textContent = "🌙 Modo oscuro";
+        localStorage.setItem("modo", "claro");
+      }
+    });
+  </script>
+
+</body>
+</html>
